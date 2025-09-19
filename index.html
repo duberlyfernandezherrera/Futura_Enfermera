@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Para mi amiga especial</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #fddde6, #dbeafe);
+      color: #333;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+      overflow-x: hidden;
+      text-align: center;
+    }
+
+    header {
+      margin: 20px;
+    }
+
+    h1 {
+      font-size: 2.5em;
+      color: #e91e63;
+      margin: 10px 0;
+    }
+
+    .galeria {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin: 20px 0;
+    }
+
+    .galeria img {
+      width: 180px;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 20px;
+      position: relative;
+      z-index: 1;
+      animation: resplandor 3s infinite alternate;
+      box-shadow: 0 0 15px #ff4da6, 0 0 25px #ff66b2, 0 0 40px #ff99cc;
+      transition: transform 0.3s;
+    }
+
+    .galeria img:hover {
+      transform: scale(1.1);
+    }
+
+    @keyframes resplandor {
+      0% {
+        box-shadow: 0 0 10px #ff4da6, 0 0 20px #ff66b2, 0 0 30px #ff99cc;
+      }
+      50% {
+        box-shadow: 0 0 20px #00ccff, 0 0 30px #66ffff, 0 0 50px #99e6ff;
+      }
+      100% {
+        box-shadow: 0 0 15px #ff4da6, 0 0 25px #ff66b2, 0 0 40px #ff99cc;
+      }
+    }
+
+    .mensaje {
+      background: white;
+      padding: 20px;
+      border-radius: 25px;
+      max-width: 500px;
+      margin: 20px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      line-height: 1.6;
+      font-size: 1.1em;
+      animation: aparecer 2s ease;
+    }
+
+    @keyframes aparecer {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    button {
+      background: #e91e63;
+      border: none;
+      padding: 12px 25px;
+      color: white;
+      font-size: 1em;
+      border-radius: 30px;
+      margin-top: 15px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    button:hover {
+      background: #c2185b;
+    }
+
+    .extra {
+      display: none;
+      margin-top: 15px;
+      font-size: 1.2em;
+      color: #4caf50;
+      font-weight: bold;
+      animation: aparecer 2s ease;
+    }
+
+    footer {
+      margin-top: auto;
+      font-size: 0.9em;
+      padding: 15px;
+      color: #444;
+    }
+
+    /* corazones flotando */
+    .corazon {
+      position: fixed;
+      bottom: -10px;
+      font-size: 24px;
+      animation: flotar 6s linear infinite;
+      color: #e91e63;
+      opacity: 0.7;
+    }
+
+    @keyframes flotar {
+      0% { transform: translateY(0) translateX(0) scale(1); opacity: 0.8; }
+      100% { transform: translateY(-100vh) translateX(30px) scale(1.5); opacity: 0; }
+    }
+
+    @media (max-width: 600px) {
+      h1 { font-size: 1.8em; }
+      .galeria img { width: 120px; height: 120px; }
+      .mensaje { font-size: 1em; width: 90%; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🌸 Para mi gran amiga 🌸</h1>
+  </header>
+
+  <div class="galeria">
+    <!-- Reemplaza con sus fotos -->
+    <img src="1.jpg" alt="Amiga 1">
+    <img src="2.jpg" alt="Amiga 2">
+    <img src="3.jpg" alt="Amiga 3">
+  </div>
+
+  <div class="mensaje">
+      Querida amiga 💕, sé que hoy estás pasando por momentos difíciles y quizás sientas que las fuerzas no alcanzan.  
+  Pero quiero que recuerdes algo muy importante: dentro de ti hay una luz inmensa ✨, una fortaleza que ya ha superado tantas pruebas y que te seguirá llevando hacia adelante.  
+
+  La vida no siempre es fácil, a veces parece que nos pone más obstáculos de los que podemos soportar,  
+  pero créeme, cada desafío que enfrentas te está preparando para ser aún más grande, más fuerte y más sabia. 🌈  
+
+  Nunca olvides el hermoso camino que elegiste: la enfermería 💉❤️.  
+  Una carrera hecha para corazones valientes, para personas con verdadera vocación de ayudar.  
+  El mundo necesita de tu bondad, de tu sonrisa, de esa fuerza interior que siempre admiré en ti.  
+
+  Así que, aunque ahora parezca oscuro, te pido que sigas adelante, paso a paso,  
+  porque después de cada tormenta, siempre llega la calma.  
+  Y yo creo en ti, creo en tu capacidad de brillar incluso en los días más grises. 🌟  
+
+  Nunca estarás sola, siempre tendrás mi apoyo.  
+  Y cada vez que pienses en rendirte, recuerda que eres una persona maravillosa,  
+  con un futuro brillante, llena de sueños y metas que aún están esperando por ti.  
+
+  Vamos, levántate amiga 🤗, que el mundo necesita de ti,  
+  de tu alegría, de tu fuerza, de esa gran persona que eres y que yo siempre voy a valorar.
+  </div>
+
+  <button onclick="mostrarExtra()">Haz clic aquí</button>
+  <div class="extra" id="extra">✨ ¡Nunca dejes de brillar, futura gran enfermera! ✨</div>
+
+  <footer>
+    Hecho con cariño solo para ti 💖
+  </footer>
+
+  <script>
+    function mostrarExtra() {
+      document.getElementById("extra").style.display = "block";
+    }
+
+    // generar corazones flotando
+    setInterval(() => {
+      const corazon = document.createElement("div");
+      corazon.classList.add("corazon");
+      corazon.style.left = Math.random() * window.innerWidth + "px";
+      corazon.textContent = "❤️";
+      document.body.appendChild(corazon);
+
+      setTimeout(() => {
+        corazon.remove();
+      }, 6000);
+    }, 1000);
+  </script>
+</body>
+</html>
